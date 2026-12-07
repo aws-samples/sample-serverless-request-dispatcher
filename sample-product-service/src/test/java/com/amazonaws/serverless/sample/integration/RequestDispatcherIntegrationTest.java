@@ -8,6 +8,7 @@ import com.amazonaws.serverless.proxy.model.MultiValuedTreeMap;
 import com.amazonaws.serverless.requestdispatcher.annotation.FrontControllerRequestDispatcher;
 import com.amazonaws.serverless.requestdispatcher.annotation.RouteException;
 import com.amazonaws.serverless.sample.config.AppRequestDispatcher;
+import com.amazonaws.serverless.sample.controller.NotFoundException;
 import com.amazonaws.serverless.sample.controller.ProductController;
 import com.amazonaws.serverless.sample.model.Product;
 import com.amazonaws.serverless.sample.repository.ProductRepository;
@@ -126,7 +127,7 @@ public class RequestDispatcherIntegrationTest {
     }
 
     @Test
-    public void getProductNotFoundThrowsWrappedRouteException() {
+    public void getProductNotFoundThrowsWrappedNotFoundException() {
         when(productRepository.findById("missing")).thenReturn(null);
 
         AwsProxyRequest request = buildRequest("GET", "/api/products/{id}");
@@ -134,7 +135,7 @@ public class RequestDispatcherIntegrationTest {
 
         InvocationTargetException ex = assertThrows(InvocationTargetException.class,
                 () -> dispatcher.invoke(request));
-        assertInstanceOf(RouteException.class, ex.getCause());
+        assertInstanceOf(NotFoundException.class, ex.getCause());
         assertTrue(ex.getCause().getMessage().contains("Product not found"));
     }
 

@@ -123,6 +123,9 @@ public class LambdaHandler implements RequestHandler<AwsProxyRequest, AwsProxyRe
             return errorResponse(404, "Not found");
         } catch (InvocationTargetException e) {
             // Exception thrown inside a controller method
+            if (e.getCause() instanceof NotFoundException) {
+                return errorResponse(404, e.getCause().getMessage());
+            }
             if (e.getCause() instanceof RouteException) {
                 return errorResponse(400, e.getCause().getMessage());
             }
@@ -225,6 +228,7 @@ Route *registration* is checked at cold start, but a controller signature is onl
 | Condition | Status | Body |
 |---|---|---|
 | Route matched, controller returns normally | 200 | The result's `toString()`, with `Content-Type: application/json` |
+| Controller throws `NotFoundException` (sample class, for a missing product) | 404 | The exception message |
 | Controller throws `RouteException` | 400 | The exception message, so write these messages for clients |
 | No route for the method and resource template | 404 | Generic "Not found" |
 | Existing path called with an unregistered method | **404, not 405** | Each HTTP method has its own route map. Restrict methods at API Gateway if you need 405. |

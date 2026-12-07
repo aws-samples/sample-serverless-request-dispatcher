@@ -10,6 +10,7 @@ import com.amazonaws.serverless.sample.LambdaHandler;
 import com.amazonaws.serverless.sample.config.DynamoDbConfig;
 import com.amazonaws.serverless.sample.config.S3Config;
 import com.amazonaws.serverless.sample.config.SdkPriming;
+import com.amazonaws.serverless.sample.controller.NotFoundException;
 import com.amazonaws.serverless.sample.controller.ProductController;
 import com.amazonaws.serverless.sample.repository.ProductRepository;
 import com.amazonaws.serverless.sample.service.ProductService;
@@ -51,6 +52,8 @@ public class PlainHandler implements RequestHandler<AwsProxyRequest, AwsProxyRes
     public AwsProxyResponse handleRequest(AwsProxyRequest request, Context context) {
         try {
             return LambdaHandler.createResponse(200, dispatch(request));
+        } catch (NotFoundException e) {
+            return LambdaHandler.errorResponse(404, e.getMessage());
         } catch (RouteException e) {
             return LambdaHandler.errorResponse(400, e.getMessage());
         } catch (UnsupportedOperationException e) {

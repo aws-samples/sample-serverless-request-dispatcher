@@ -80,10 +80,10 @@ public class ProductControllerTest {
     }
 
     @Test
-    public void getProductNotFoundThrowsRouteException() {
+    public void getProductNotFoundThrowsNotFoundException() {
         when(productService.findById("nonexistent")).thenReturn(null);
 
-        RouteException ex = assertThrows(RouteException.class,
+        NotFoundException ex = assertThrows(NotFoundException.class,
                 () -> controller.getProduct("nonexistent"));
         assertTrue(ex.getMessage().contains("Product not found"));
         assertTrue(ex.getMessage().contains("nonexistent"));
@@ -197,6 +197,16 @@ public class ProductControllerTest {
 
         verify(productService).update(argThat(p -> "path-id".equals(p.getId())));
         assertTrue(result.contains("path-id"));
+    }
+
+    @Test
+    public void updateProductNotFoundThrowsNotFoundException() {
+        when(productService.update(any(Product.class))).thenReturn(null);
+
+        String body = "{\"name\":\"Updated\"}";
+        NotFoundException ex = assertThrows(NotFoundException.class,
+                () -> controller.updateProduct("missing", body));
+        assertTrue(ex.getMessage().contains("missing"));
     }
 
     @Test
