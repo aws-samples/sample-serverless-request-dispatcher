@@ -7,6 +7,7 @@ import com.amazonaws.serverless.proxy.model.AwsProxyRequest;
 import com.amazonaws.serverless.proxy.model.AwsProxyResponse;
 import com.amazonaws.serverless.requestdispatcher.annotation.FrontControllerRequestDispatcher;
 import com.amazonaws.serverless.requestdispatcher.annotation.RouteException;
+import com.amazonaws.serverless.sample.controller.NotFoundException;
 import com.amazonaws.services.lambda.runtime.Context;
 import com.amazonaws.services.lambda.runtime.LambdaLogger;
 
@@ -83,6 +84,20 @@ public class LambdaHandlerTest {
 
         assertEquals(404, response.getStatusCode());
         assertTrue(response.getBody().contains("Not found"));
+    }
+
+    // --- 404 InvocationTargetException wrapping NotFoundException (missing resource) ---
+
+    @Test
+    public void invocationTargetExceptionWithNotFoundCauseReturns404() throws Exception {
+        AwsProxyRequest request = buildRequest("GET", "/api/products/{id}");
+        when(dispatcher.invoke(request))
+                .thenThrow(new InvocationTargetException(new NotFoundException("Product not found: x")));
+
+        AwsProxyResponse response = handler.handleRequest(request, context);
+
+        assertEquals(404, response.getStatusCode());
+        assertTrue(response.getBody().contains("Product not found: x"));
     }
 
     // --- 400 InvocationTargetException wrapping RouteException (validation error) ---

@@ -36,7 +36,7 @@ public class ProductController {
     public String getProduct(@PathVariable("id") String id) {
         Product product = productService.findById(id);
         if (product == null) {
-            throw new RouteException("Product not found: " + id);
+            throw new NotFoundException("Product not found: " + id);
         }
         return gson.toJson(product);
     }
@@ -55,6 +55,9 @@ public class ProductController {
         product.setId(id);
         validateProduct(product);
         Product updated = productService.update(product);
+        if (updated == null) {
+            throw new NotFoundException("Product not found: " + id);
+        }
         return gson.toJson(updated);
     }
 

@@ -6,6 +6,7 @@ package com.amazonaws.serverless.sample.benchmark;
 import com.amazonaws.serverless.proxy.model.AwsProxyRequest;
 import com.amazonaws.serverless.proxy.model.AwsProxyResponse;
 import com.amazonaws.serverless.requestdispatcher.annotation.RouteException;
+import com.amazonaws.serverless.sample.controller.NotFoundException;
 import com.amazonaws.serverless.sample.controller.ProductController;
 import com.amazonaws.services.lambda.runtime.Context;
 
@@ -68,6 +69,17 @@ public class BenchmarkHandlersTest {
 
         assertEquals(200, response.getStatusCode());
         verify(controller).getProduct("42");
+    }
+
+    @Test
+    public void plainHandlerMapsNotFoundTo404() {
+        ProductController controller = mock(ProductController.class);
+        when(controller.getProduct(any())).thenThrow(new NotFoundException("Product not found: 42"));
+
+        AwsProxyResponse response = new PlainHandler(controller).handleRequest(request("GET", "/api/products/{id}"), context);
+
+        assertEquals(404, response.getStatusCode());
+        assertTrue(response.getBody().contains("Product not found"));
     }
 
     @Test
