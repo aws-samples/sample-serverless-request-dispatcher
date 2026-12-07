@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-07T12:36:58Z",
+  "region": "us-east-1",
+  "stack": "request-dispatcher-benchmark",
+  "commit": "2e27498a6de5721041ba59c25d2d6576659bf1a9",
+  "uncommittedFiles": 0,
+  "architecture": "x86_64",
+  "tracing": "Active",
+  "requestedColdStartsPerCell": 100,
+  "variants": "minimal plain sample primed snapstart",
+  "runtimes": "java21",
+  "memoryMb": "512 1024",
+  "snapStartBurst": 25
+}
