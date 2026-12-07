@@ -1,0 +1,277 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36" scale="1" border="0">
+  <diagram id="serverless-request-dispatcher-arch" name="Architecture">
+    <mxGraphModel dx="2444" dy="1430" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#232F3E;fontFamily=Amazon Ember;" value="Serverless Request Dispatcher: Reference Architecture" vertex="1">
+          <mxGeometry height="40" width="800" x="400" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;fontSize=12;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#666666;fontFamily=Amazon Ember;" value="Annotation-based request routing for AWS Lambda with compile-time DI" vertex="1">
+          <mxGeometry height="25" width="800" x="400" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="aws-cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud;stroke=#AAB7B8;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;spacingTop=5;dashed=0;fontColor=#AAB7B8;fontFamily=Amazon Ember;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="950" width="1250" x="200" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.users;fontFamily=Amazon Ember;" value="Client&lt;br&gt;Application" vertex="1">
+          <mxGeometry height="60" width="60" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw" parent="1" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fontFamily=Amazon Ember;" value="Amazon API&lt;br&gt;Gateway" vertex="1">
+          <mxGeometry height="60" width="60" x="280" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda-group" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_lambda_function;grStroke=0;stroke=#D86613;fillColor=#FFF2CC;verticalAlign=top;align=left;spacingLeft=30;spacingTop=5;dashed=0;fontColor=#D86613;fontFamily=Amazon Ember;" value="AWS Lambda" vertex="1">
+          <mxGeometry height="530" width="700" x="430" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda-icon" parent="1" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#D86613;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.lambda_function;fontFamily=Amazon Ember;" value="Lambda&lt;br&gt;Function" vertex="1">
+          <mxGeometry height="50" width="50" x="460" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="handler-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D86613;arcSize=10;fontSize=11;fontFamily=Amazon Ember;verticalAlign=middle;align=center;" value="&lt;b&gt;LambdaHandler&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666;&quot;&gt;RequestHandler&amp;lt;AwsProxyRequest,&lt;br&gt;AwsProxyResponse&amp;gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="220" x="540" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="dagger-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;arcSize=10;fontSize=11;fontFamily=Amazon Ember;verticalAlign=middle;align=center;" value="&lt;b&gt;DaggerAppComponent&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666;&quot;&gt;Compile-time generated&lt;br&gt;No reflection at runtime&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="220" x="540" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="routes-mgr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1976D2;arcSize=10;fontSize=11;fontFamily=Amazon Ember;verticalAlign=middle;align=center;" value="&lt;b&gt;RequestDispatcher&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666;&quot;&gt;Route map lookup O(1)&lt;br&gt;Parameter injection&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="220" x="540" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="route-map" parent="1" style="shape=table;startSize=25;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#F5F5F5;strokeColor=#BDBDBD;fontSize=10;fontFamily=Amazon Ember;html=1;" value="&lt;b&gt;Route Maps&lt;/b&gt; (basePath /api)" vertex="1">
+          <mxGeometry height="155" width="220" x="540" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r1" parent="route-map" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontFamily=Amazon Ember;html=1;" value="" vertex="1">
+          <mxGeometry height="26" width="220" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r1c1" parent="rm-r1" style="shape=partialRectangle;connectable=0;fillColor=#E8F5E9;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;fontSize=10;fontFamily=Amazon Ember;html=1;" value="GET" vertex="1">
+          <mxGeometry height="26" width="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r1c2" parent="rm-r1" style="shape=partialRectangle;connectable=0;fillColor=#FFFFFF;top=0;left=0;bottom=0;right=0;overflow=hidden;fontSize=9;fontFamily=Amazon Ember;html=1;" value="/products, /products/{id}" vertex="1">
+          <mxGeometry height="26" width="160" x="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r2" parent="route-map" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontFamily=Amazon Ember;html=1;" value="" vertex="1">
+          <mxGeometry height="26" width="220" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r2c1" parent="rm-r2" style="shape=partialRectangle;connectable=0;fillColor=#E3F2FD;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;fontSize=10;fontFamily=Amazon Ember;html=1;" value="POST" vertex="1">
+          <mxGeometry height="26" width="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r2c2" parent="rm-r2" style="shape=partialRectangle;connectable=0;fillColor=#FFFFFF;top=0;left=0;bottom=0;right=0;overflow=hidden;fontSize=9;fontFamily=Amazon Ember;html=1;" value="/products" vertex="1">
+          <mxGeometry height="26" width="160" x="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r3" parent="route-map" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontFamily=Amazon Ember;html=1;" value="" vertex="1">
+          <mxGeometry height="26" width="220" y="77" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r3c1" parent="rm-r3" style="shape=partialRectangle;connectable=0;fillColor=#FFF3E0;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;fontSize=10;fontFamily=Amazon Ember;html=1;" value="PUT" vertex="1">
+          <mxGeometry height="26" width="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r3c2" parent="rm-r3" style="shape=partialRectangle;connectable=0;fillColor=#FFFFFF;top=0;left=0;bottom=0;right=0;overflow=hidden;fontSize=9;fontFamily=Amazon Ember;html=1;" value="/products/{id}" vertex="1">
+          <mxGeometry height="26" width="160" x="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r4" parent="route-map" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontFamily=Amazon Ember;html=1;" value="" vertex="1">
+          <mxGeometry height="26" width="220" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r4c1" parent="rm-r4" style="shape=partialRectangle;connectable=0;fillColor=#FFEBEE;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;fontSize=10;fontFamily=Amazon Ember;html=1;" value="DELETE" vertex="1">
+          <mxGeometry height="26" width="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r4c2" parent="rm-r4" style="shape=partialRectangle;connectable=0;fillColor=#FFFFFF;top=0;left=0;bottom=0;right=0;overflow=hidden;fontSize=9;fontFamily=Amazon Ember;html=1;" value="/products/{id}" vertex="1">
+          <mxGeometry height="26" width="160" x="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r5" parent="route-map" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontFamily=Amazon Ember;html=1;" value="" vertex="1">
+          <mxGeometry height="26" width="220" y="129" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r5c1" parent="rm-r5" style="shape=partialRectangle;connectable=0;fillColor=#F3E5F5;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;fontSize=10;fontFamily=Amazon Ember;html=1;" value="PATCH" vertex="1">
+          <mxGeometry height="26" width="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rm-r5c2" parent="rm-r5" style="shape=partialRectangle;connectable=0;fillColor=#FFFFFF;top=0;left=0;bottom=0;right=0;overflow=hidden;fontSize=9;fontFamily=Amazon Ember;fontStyle=2;html=1;" value="(none in sample)" vertex="1">
+          <mxGeometry height="26" width="160" x="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl-group" parent="1" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;strokeColor=#1976D2;fillColor=#E3F2FD;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;dashed=0;fontColor=#1976D2;fontFamily=Amazon Ember;opacity=50;rounded=1;arcSize=3;" value="Controllers" vertex="1">
+          <mxGeometry height="280" width="280" x="820" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="product-ctrl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1976D2;arcSize=8;fontSize=11;fontFamily=Amazon Ember;verticalAlign=middle;align=center;" value="&lt;b&gt;ProductController&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666;&quot;&gt;@GetMapping /products&lt;br&gt;@GetMapping /products/{id}&lt;br&gt;@PostMapping /products&lt;br&gt;@PutMapping /products/{id}&lt;br&gt;@DeleteMapping /products/{id}&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="240" x="840" y="250" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="more-ctrl2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BDBDBD;arcSize=8;fontSize=10;fontFamily=Amazon Ember;verticalAlign=middle;align=center;strokeDashPattern=4 4;dashed=1;fontColor=#999;" value="&lt;i&gt;Add more controllers...&lt;/i&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="840" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-group" parent="1" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;strokeColor=#4CAF50;fillColor=#E8F5E9;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;dashed=0;fontColor=#4CAF50;fontFamily=Amazon Ember;opacity=50;rounded=1;arcSize=3;" value="Services (Injected by Dagger)" vertex="1">
+          <mxGeometry height="160" width="280" x="820" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="product-svc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4CAF50;arcSize=8;fontSize=11;fontFamily=Amazon Ember;verticalAlign=middle;align=center;" value="&lt;b&gt;ProductService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666;&quot;&gt;@Singleton @Inject&lt;br&gt;Business logic&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="970" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="gson-svc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4CAF50;arcSize=8;fontSize=11;fontFamily=Amazon Ember;verticalAlign=middle;align=center;" value="&lt;b&gt;Gson&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666;&quot;&gt;@Provides @Singleton&lt;br&gt;JSON serialization&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="110" x="840" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudwatch" parent="1" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;fontFamily=Amazon Ember;" value="Amazon&lt;br&gt;CloudWatch" vertex="1">
+          <mxGeometry height="60" width="60" x="280" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="xray" parent="1" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.xray;fontFamily=Amazon Ember;" value="AWS&lt;br&gt;X-Ray" vertex="1">
+          <mxGeometry height="60" width="60" x="430" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="dynamodb" parent="1" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fontFamily=Amazon Ember;" value="Amazon&lt;br&gt;DynamoDB" vertex="1">
+          <mxGeometry height="60" width="60" x="960" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3F8624;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fontFamily=Amazon Ember;" value="Amazon S3" vertex="1">
+          <mxGeometry height="60" width="60" x="1100" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-client-apigw" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#232F3E;strokeWidth=2;fontFamily=Amazon Ember;fontSize=10;" target="apigw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-client-apigw-label" connectable="0" parent="arrow-client-apigw" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#666;fontFamily=Amazon Ember;" value="HTTPS" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-apigw-lambda" edge="1" parent="1" source="apigw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#D86613;strokeWidth=2;fontFamily=Amazon Ember;fontSize=10;" target="lambda-icon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-apigw-lambda-label" connectable="0" parent="arrow-apigw-lambda" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#666;fontFamily=Amazon Ember;" value="AwsProxy&lt;br&gt;Request" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-handler-dagger" edge="1" parent="1" source="handler-box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#4CAF50;strokeWidth=1.5;fontFamily=Amazon Ember;fontSize=10;dashed=1;" target="dagger-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-handler-dagger-label" connectable="0" parent="arrow-handler-dagger" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#4CAF50;fontFamily=Amazon Ember;fontStyle=2;" value="cold start" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-dagger-routes" edge="1" parent="1" source="dagger-box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#4CAF50;strokeWidth=1.5;fontFamily=Amazon Ember;fontSize=10;dashed=1;" target="routes-mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-dagger-routes-label" connectable="0" parent="arrow-dagger-routes" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#4CAF50;fontFamily=Amazon Ember;fontStyle=2;" value="creates" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-handler-routes" edge="1" parent="1" source="handler-box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#D86613;strokeWidth=2;fontFamily=Amazon Ember;fontSize=10;curved=1;" target="routes-mgr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="250" />
+              <mxPoint x="510" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-handler-routes-label" connectable="0" parent="arrow-handler-routes" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#D86613;fontFamily=Amazon Ember;fontStyle=1;" value="invoke()" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-routes-map" edge="1" parent="1" source="routes-mgr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#1976D2;strokeWidth=1.5;fontFamily=Amazon Ember;fontSize=10;" target="route-map">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-routes-map-label" connectable="0" parent="arrow-routes-map" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#1976D2;fontFamily=Amazon Ember;" value="lookup" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-routes-ctrl" edge="1" parent="1" source="routes-mgr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1976D2;strokeWidth=2;fontFamily=Amazon Ember;fontSize=10;" target="product-ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-routes-ctrl-label" connectable="0" parent="arrow-routes-ctrl" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#1976D2;fontFamily=Amazon Ember;fontStyle=1;" value="dispatch" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-ctrl-svc" edge="1" parent="1" source="product-ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.771;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#4CAF50;strokeWidth=1.5;fontFamily=Amazon Ember;fontSize=10;" target="product-svc">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-ctrl-svc-label" connectable="0" parent="arrow-ctrl-svc" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#4CAF50;fontFamily=Amazon Ember;fontStyle=2;" value="@Inject" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-lambda-cw" edge="1" parent="1" source="lambda-icon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#E7157B;strokeWidth=1.5;fontFamily=Amazon Ember;fontSize=10;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="485" y="750" />
+              <mxPoint x="310" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-lambda-cw-label" connectable="0" parent="arrow-lambda-cw" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#E7157B;fontFamily=Amazon Ember;" value="logs" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-lambda-xray" edge="1" parent="1" source="lambda-icon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#E7157B;strokeWidth=1.5;fontFamily=Amazon Ember;fontSize=10;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="xray">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="485" y="750" />
+              <mxPoint x="460" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-lambda-xray-label" connectable="0" parent="arrow-lambda-xray" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;fontColor=#E7157B;fontFamily=Amazon Ember;" value="traces" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-svc-dynamo" edge="1" parent="1" source="product-svc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.182;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#C925D1;strokeWidth=1.5;fontFamily=Amazon Ember;fontSize=10;dashed=1;" target="dynamodb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-svc-s3" edge="1" parent="1" source="product-svc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.818;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#3F8624;strokeWidth=1.5;fontFamily=Amazon Ember;fontSize=10;dashed=1;" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="730" />
+              <mxPoint x="1130" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#E0E0E0;arcSize=5;fontSize=10;fontFamily=Amazon Ember;" value="" vertex="1">
+          <mxGeometry height="100" width="530" x="250" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#232F3E;fontFamily=Amazon Ember;" value="&lt;b&gt;Legend&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="60" x="260" y="905" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-solid" edge="1" parent="1" style="endArrow=classic;html=1;strokeColor=#232F3E;strokeWidth=2;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="265" y="945" as="sourcePoint" />
+            <mxPoint x="315" y="945" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg-solid-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#666;fontFamily=Amazon Ember;" value="Request flow" vertex="1">
+          <mxGeometry height="20" width="80" x="320" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-dashed" edge="1" parent="1" style="endArrow=classic;html=1;strokeColor=#4CAF50;strokeWidth=1.5;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="265" y="970" as="sourcePoint" />
+            <mxPoint x="315" y="970" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg-dashed-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#666;fontFamily=Amazon Ember;" value="Cold start / DI wiring" vertex="1">
+          <mxGeometry height="20" width="120" x="320" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-green-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;arcSize=20;" value="" vertex="1">
+          <mxGeometry height="16" width="20" x="470" y="937" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-green-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#666;fontFamily=Amazon Ember;" value="Dagger (compile-time DI)" vertex="1">
+          <mxGeometry height="20" width="140" x="495" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-blue-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1976D2;arcSize=20;" value="" vertex="1">
+          <mxGeometry height="16" width="20" x="470" y="962" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-blue-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#666;fontFamily=Amazon Ember;" value="Request Dispatcher (dispatch)" vertex="1">
+          <mxGeometry height="20" width="140" x="495" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-orange-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D86613;arcSize=20;" value="" vertex="1">
+          <mxGeometry height="16" width="20" x="650" y="937" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-orange-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#666;fontFamily=Amazon Ember;" value="AWS Lambda" vertex="1">
+          <mxGeometry height="20" width="80" x="675" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-dashed-svc" edge="1" parent="1" style="endArrow=classic;html=1;strokeColor=#C925D1;strokeWidth=1.5;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="970" as="sourcePoint" />
+            <mxPoint x="700" y="970" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg-dashed-svc-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#666;fontFamily=Amazon Ember;" value="AWS service calls" vertex="1">
+          <mxGeometry height="20" width="100" x="705" y="960" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
