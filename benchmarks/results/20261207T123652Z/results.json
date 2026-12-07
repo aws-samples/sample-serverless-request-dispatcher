@@ -1,0 +1,222 @@
+[
+  {
+    "variant": "minimal",
+    "runtime": "java21",
+    "memoryMb": 512,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 432.96,
+      "initP50": 522.6286,
+      "initP90": 550.51,
+      "initP99": 582.2018,
+      "initMax": 582.76,
+      "totalP50": 854.5929,
+      "totalP90": 904.694,
+      "totalP99": 938.7773,
+      "totalMax": 953.51
+    }
+  },
+  {
+    "variant": "minimal",
+    "runtime": "java21",
+    "memoryMb": 1024,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 384.1,
+      "initP50": 521.5849,
+      "initP90": 551.6116,
+      "initP99": 586.8757,
+      "initMax": 640.71,
+      "totalP50": 679.0808,
+      "totalP90": 716.74,
+      "totalP99": 761.799,
+      "totalMax": 793.26
+    }
+  },
+  {
+    "variant": "plain",
+    "runtime": "java21",
+    "memoryMb": 512,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 1406.04,
+      "initP50": 1711.7611,
+      "initP90": 1778.0259,
+      "initP99": 1854.2545,
+      "initMax": 1889.34,
+      "totalP50": 4508.8337,
+      "totalP90": 4692.7489,
+      "totalP99": 4821.1141,
+      "totalMax": 4842.91
+    }
+  },
+  {
+    "variant": "plain",
+    "runtime": "java21",
+    "memoryMb": 1024,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 1443.55,
+      "initP50": 1725.5032,
+      "initP90": 1810.3039,
+      "initP99": 1970.825,
+      "initMax": 2146.34,
+      "totalP50": 3016.9289,
+      "totalP90": 3184.2361,
+      "totalP99": 3384.4179,
+      "totalMax": 3602.08
+    }
+  },
+  {
+    "variant": "primed",
+    "runtime": "java21",
+    "memoryMb": 512,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 1974.1,
+      "initP50": 2423.8297,
+      "initP90": 2578.7837,
+      "initP99": 2644.0329,
+      "initMax": 2762.49,
+      "totalP50": 2986.9249,
+      "totalP90": 3168.3625,
+      "totalP99": 3271.3375,
+      "totalMax": 3401.14
+    }
+  },
+  {
+    "variant": "primed",
+    "runtime": "java21",
+    "memoryMb": 1024,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 1912.25,
+      "initP50": 2375.8584,
+      "initP90": 2477.7176,
+      "initP99": 2700.1163,
+      "initMax": 2736.71,
+      "totalP50": 2673.2631,
+      "totalP90": 2785.0877,
+      "totalP99": 3013.915,
+      "totalMax": 3042.76
+    }
+  },
+  {
+    "variant": "sample",
+    "runtime": "java21",
+    "memoryMb": 512,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 1418.24,
+      "initP50": 1740.37,
+      "initP90": 1825.53,
+      "initP99": 1894.18,
+      "initMax": 1911.01,
+      "totalP50": 4499.8296,
+      "totalP90": 4725.6969,
+      "totalP99": 4835.5919,
+      "totalMax": 4840.33
+    }
+  },
+  {
+    "variant": "sample",
+    "runtime": "java21",
+    "memoryMb": 1024,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 1418.15,
+      "initP50": 1763.8655,
+      "initP90": 1878.505,
+      "initP99": 2004.5984,
+      "initMax": 2067.24,
+      "totalP50": 3029.0147,
+      "totalP90": 3196.9921,
+      "totalP99": 3357.464,
+      "totalMax": 3416.07
+    }
+  },
+  {
+    "variant": "snapstart",
+    "runtime": "java21",
+    "memoryMb": 512,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 504.45,
+      "initP50": 670.3143,
+      "initP90": 771.762,
+      "initP99": 841.035,
+      "initMax": 939.72,
+      "totalP50": 1672.8591,
+      "totalP90": 1778.0259,
+      "totalP99": 1808.4954,
+      "totalMax": 1978.06
+    }
+  },
+  {
+    "variant": "snapstart",
+    "runtime": "java21",
+    "memoryMb": 1024,
+    "invokeOk": 100,
+    "invokeError": 0,
+    "runtimeVersionArns": [
+      "arn:aws:lambda:us-east-1::runtime:9f1545e0a3fb91d76733e3f10e43bf2b0c2029d4fe39ca7754aed58d5c4d86d1"
+    ],
+    "stats": {
+      "n": 100,
+      "initMin": 554.8,
+      "initP50": 705.3691,
+      "initP90": 793.6656,
+      "initP99": 894.8018,
+      "initMax": 997.24,
+      "totalP50": 1446.18,
+      "totalP90": 1508.87,
+      "totalP99": 1556.54,
+      "totalMax": 1571.17
+    }
+  }
+]

@@ -1,0 +1,11 @@
+variant	function	runtime	memoryMb	startEpoch	endEpoch	invokeOk	invokeError
+minimal	request-dispatcher-benchmark-MinimalFunction-fmJd0MUrMbv9	java21	512	1796647024	1796647876	100	0
+minimal	request-dispatcher-benchmark-MinimalFunction-fmJd0MUrMbv9	java21	1024	1796647876	1796648680	100	0
+plain	request-dispatcher-benchmark-PlainFunction-E3b8d6Fe7cfb	java21	512	1796647024	1796648250	100	0
+plain	request-dispatcher-benchmark-PlainFunction-E3b8d6Fe7cfb	java21	1024	1796648250	1796649291	100	0
+primed	request-dispatcher-benchmark-SamplePrimedFunction-mHFbuJAi8Bn2	java21	512	1796647024	1796648073	100	0
+primed	request-dispatcher-benchmark-SamplePrimedFunction-mHFbuJAi8Bn2	java21	1024	1796648073	1796649082	100	0
+sample	request-dispatcher-benchmark-SampleFunction-XZ2iNpQnuK8c	java21	512	1796647024	1796648250	100	0
+sample	request-dispatcher-benchmark-SampleFunction-XZ2iNpQnuK8c	java21	1024	1796648250	1796649291	100	0
+snapstart	request-dispatcher-benchmark-SnapStartFunction-OEHPcb9TlrKJ	java21	512	1796647024	1796647334	100	0
+snapstart	request-dispatcher-benchmark-SnapStartFunction-OEHPcb9TlrKJ	java21	1024	1796647334	1796647611	100	0
