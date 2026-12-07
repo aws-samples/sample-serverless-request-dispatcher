@@ -15,8 +15,6 @@ import javax.inject.Singleton;
 public class S3Config {
 
     public S3Client s3Client() {
-        return S3Client.builder()
-                .credentialsProvider(LambdaCredentials.provider())
-                .build();
+        return LambdaClientConfig.apply(S3Client.builder()).build();
     }
 }

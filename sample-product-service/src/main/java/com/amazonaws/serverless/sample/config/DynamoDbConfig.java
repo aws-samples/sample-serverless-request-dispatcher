@@ -16,9 +16,7 @@ import javax.inject.Singleton;
 public class DynamoDbConfig {
 
     public DynamoDbEnhancedClient dynamoDbEnhancedClient() {
-        DynamoDbClient dynamoDbClient = DynamoDbClient.builder()
-                .credentialsProvider(LambdaCredentials.provider())
-                .build();
+        DynamoDbClient dynamoDbClient = LambdaClientConfig.apply(DynamoDbClient.builder()).build();
 
         return DynamoDbEnhancedClient.builder()
                 .dynamoDbClient(dynamoDbClient)
