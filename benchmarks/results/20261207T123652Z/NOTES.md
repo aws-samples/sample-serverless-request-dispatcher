@@ -30,5 +30,6 @@ Init + first invoke by 5–8%. `minimal`, which creates no SDK clients, didn't c
 run-to-run variation.
 
 The dispatcher + Dagger overhead over the plain handler is 29 ms of Init at 512 MB and
-38 ms at 1024 MB. Both values are smaller than the plain handler's p50 to p90 spread
-(67 ms and 85 ms). For Init + first invoke, the difference is -9 ms and +13 ms.
+38 ms at 1024 MB, or about 2% of median Init. `sample` was also slower than `plain` on Init
+in both earlier runs, so treat this as a small, consistent cost rather than noise. For
+Init + first invoke, the difference is -9 ms and +13 ms, with no consistent direction.

@@ -163,6 +163,13 @@
             <version>5.14.2</version>
             <scope>test</scope>
         </dependency>
+        <!-- Reads template.yaml in RouteAlignmentTest -->
+        <dependency>
+            <groupId>org.yaml</groupId>
+            <artifactId>snakeyaml</artifactId>
+            <version>2.4</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>

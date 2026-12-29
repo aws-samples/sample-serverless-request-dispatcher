@@ -17,6 +17,13 @@ Globals:
     Timeout: 30
     MemorySize: 512
     Runtime: java21
+  Api:
+    # Default limits for every route. Throttling isn't access control: add an authorizer before real use.
+    MethodSettings:
+      - ResourcePath: "/*"
+        HttpMethod: "*"
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
 
 Resources:
   # KMS key for encrypting DynamoDB and S3
@@ -79,7 +86,7 @@ Resources:
       PointInTimeRecoverySpecification:
         PointInTimeRecoveryEnabled: true
 
-  # S3 bucket for access logs
+  # S3 bucket for access logs. Bucket names are global, so CloudFormation generates unique ones.
   # kics-scan ignore-block
   LoggingBucket:
     Type: AWS::S3::Bucket
@@ -89,7 +96,6 @@ Resources:
           - id: CKV_AWS_18
             comment: "This is the access-log destination bucket; logging it to itself would be recursive."
     Properties:
-      BucketName: !Sub "${AWS::StackName}-access-logs"
       OwnershipControls:
         Rules:
           - ObjectOwnership: BucketOwnerPreferred
@@ -144,7 +150,6 @@ Resources:
   ProductImagesBucket:
     Type: AWS::S3::Bucket
     Properties:
-      BucketName: !Sub "${AWS::StackName}-product-images"
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
         BlockPublicPolicy: true
@@ -188,16 +193,6 @@ Resources:
       QueueName: !Sub "${AWS::StackName}-dlq"
       KmsMasterKeyId: !Ref EncryptionKey
       MessageRetentionPeriod: 1209600
-
-  # IAM Access Analyzer for the account
-  AccessAnalyzer:
-    Type: AWS::AccessAnalyzer::Analyzer
-    Properties:
-      AnalyzerName: !Sub "${AWS::StackName}-access-analyzer"
-      Type: ACCOUNT
-      Tags:
-        - Key: Project
-          Value: product-service-sample
 
   ProductApiFunction:
     Type: AWS::Serverless::Function
