@@ -176,7 +176,13 @@ Unannotated `String` parameters receive the request body. `AwsProxyRequest` and 
 
 ## Architecture
 
-![Architecture Diagram](architecture.drawio.png)
+**Deployed resources.** The sample template creates one Lambda function behind an Amazon API Gateway REST API. The function reads and writes Amazon DynamoDB and an Amazon S3 images bucket. An AWS KMS customer managed key encrypts the data, an Amazon SQS dead-letter queue captures failed asynchronous invocations, and the function sends logs to Amazon CloudWatch and traces to AWS X-Ray. API Gateway invokes the function synchronously, so the queue stays empty for API requests.
+
+![Deployed resources: client, API Gateway, Lambda, DynamoDB, S3, and supporting services](architecture-deployment.png)
+
+**Inside the function.** The handler builds the Dagger component once at cold start. The request dispatcher builds a route map from the controller annotations, and each request is one map lookup.
+
+![Component view: handler, Dagger component, request dispatcher, route maps, controllers, and services](architecture.drawio.png)
 
 ## How It Works
 
