@@ -25,4 +25,4 @@ jackson-module-afterburner were removed.
 All medians are within +0.5% to +2.7% of run 1, except the SnapStart Restore Duration (+9.7%).
 Restore time depends on snapshot cache warmth, and this run started right after a fresh
 deployment. The dispatcher + Dagger overhead over the plain handler was 42 ms in run 1 and
-33 ms in run 2. Both values are smaller than the plain handler's p50 to p90 spread (63 ms and 94 ms).
+33 ms in run 2 (512 MB), or about 2% of median Init in each run.

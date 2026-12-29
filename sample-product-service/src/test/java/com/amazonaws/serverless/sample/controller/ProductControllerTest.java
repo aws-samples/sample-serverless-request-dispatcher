@@ -185,7 +185,38 @@ public class ProductControllerTest {
         verify(productService).create(any(Product.class));
     }
 
+    @Test
+    public void createProductMalformedJsonThrowsRouteException() {
+        RouteException ex = assertThrows(RouteException.class,
+                () -> controller.createProduct("{bad"));
+        assertTrue(ex.getMessage().contains("not valid JSON"));
+        verify(productService, never()).create(any());
+    }
+
+    @Test
+    public void createProductWrongFieldTypeThrowsRouteException() {
+        assertThrows(RouteException.class,
+                () -> controller.createProduct("{\"name\":\"Valid\",\"price\":\"abc\"}"));
+    }
+
     // --- updateProduct ---
+
+    @Test
+    public void updateProductMalformedJsonThrowsRouteException() {
+        RouteException ex = assertThrows(RouteException.class,
+                () -> controller.updateProduct("id", "{bad"));
+        assertTrue(ex.getMessage().contains("not valid JSON"));
+        verify(productService, never()).update(any());
+    }
+
+    @Test
+    public void updateProductMissingBodyThrowsRouteException() {
+        for (String body : new String[] {null, "", "null"}) {
+            RouteException ex = assertThrows(RouteException.class,
+                    () -> controller.updateProduct("id", body));
+            assertTrue(ex.getMessage().contains("Request body is required"));
+        }
+    }
 
     @Test
     public void updateProductSetsIdFromPath() {

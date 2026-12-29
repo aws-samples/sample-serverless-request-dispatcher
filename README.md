@@ -156,6 +156,8 @@ mvn clean package
 sam deploy --guided
 ```
 
+`sam deploy --guided` warns that the function has no authentication, once for each route. Answer `y` to continue; the default answer, `N`, stops the deployment. Deploy the sample only in a test account.
+
 To enable [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) on the published versions that API Gateway invokes, deploy with `--parameter-overrides EnableSnapStart=true`.
 
 ## Annotations
@@ -233,7 +235,7 @@ Route *registration* is checked at cold start, but a controller signature is onl
 | No route for the method and resource template | 404 | Generic "Not found" |
 | Existing path called with an unregistered method | **404, not 405** | Each HTTP method has its own route map. Restrict methods at API Gateway if you need 405. |
 | Method other than GET, POST, PUT, PATCH, DELETE (for example `OPTIONS`, `HEAD`) | 404 | Answer `OPTIONS` preflight requests with API Gateway CORS configuration |
-| Malformed JSON body | Whatever the controller does | Catch the parse failure and throw `RouteException` to return 400 |
+| Malformed JSON body | 400 in the sample | The sample controller catches the parse failure and throws `RouteException`. The library doesn't parse the body, so do the same in your controllers. |
 | Any other exception | 500 | Generic message; details go to the logs only |
 
 ## Resolving the Library Dependency
@@ -366,12 +368,12 @@ The same stages map to AWS CodePipeline with AWS CodeBuild, GitHub Actions, or G
 | Package | `sam build` | Record the artifact size and fail if it grows past your threshold |
 | Validate template | `sam validate --lint` | Catches template errors before a rollback |
 | Deploy to test | `sam deploy --config-env test --no-confirm-changeset` | An isolated account or stack |
-| Integration test | `sample-product-service/scripts/test-api.sh <stage-base-url>` | Calls every route through API Gateway, the only place route alignment is truly verified |
+| Integration test | `sample-product-service/scripts/test-api.sh <stage-base-url>` | Calls every route through the deployed API Gateway stage |
 | Deploy to production | `sam deploy --config-env prod` | Manual approval, or automatic behind a canary |
 
 Two checks are specific to this design:
 
-- **Route alignment.** An annotation path that doesn't match a SAM event path returns 404, and no unit test catches it. The integration test should call every documented route.
+- **Route alignment.** An annotation path that doesn't match a SAM event path fails at runtime. `RouteAlignmentTest` compares the controller annotations with the events in `template.yaml` and fails the build when they differ. Copy it into each new service, and still call every documented route in the integration test to verify the deployed API.
 - **Init Duration as a release metric.** Read `Init Duration` from the `REPORT` log lines of the integration test invocations, and warn when it regresses. Dependency upgrades are the usual cause. The [benchmark](benchmarks/README.md) queries show how to extract it.
 
 For production deployments, combine `AutoPublishAlias` with `DeploymentPreference` (a canary or linear shift with CloudWatch alarms) so that a bad release rolls back automatically.
@@ -387,10 +389,10 @@ For production deployments, combine `AutoPublishAlias` with `DeploymentPreferenc
 | Data protection | S3 versioning and Object Lock; DynamoDB point-in-time recovery |
 | Failed invocations | Encrypted SQS dead-letter queue |
 | Tracing | AWS X-Ray active tracing |
-| Resource sharing | IAM Access Analyzer |
+| Request throttling | Default API Gateway stage limits of 10 requests per second with a burst of 20 |
 | Least privilege | SAM policy templates scoped to the specific table and bucket |
 
-Authentication, authorization, CORS, and throttling are not configured; add them at the API Gateway layer (see [Best Practices](#best-practices)).
+Authentication, authorization, and CORS are not configured; add them at the API Gateway layer (see [Best Practices](#best-practices)). The default throttle limits the request rate but isn't access control.
 
 ## Best Practices
 
@@ -424,7 +426,7 @@ Authentication, authorization, CORS, and throttling are not configured; add them
 - **Map exceptions to status codes only in the handler.** Never return stack traces, class names, or downstream error text in a 500 body. Log them together with the Lambda request ID.
 
 **API Gateway and routing**
-- **Handle cross-cutting concerns at API Gateway.** Add an authorizer (IAM, Amazon Cognito, or Lambda), CORS, and throttling or a usage plan in the SAM template rather than in controllers.
+- **Handle cross-cutting concerns at API Gateway.** Add an authorizer (IAM, Amazon Cognito, or Lambda), CORS, and throttling limits or a usage plan that fit your workload in the SAM template rather than in controllers.
 - **Keep routes and SAM events in sync.** Use one `Api` event per annotated route. Change the API prefix by editing `basePath` and the template together, never individual annotations.
 
 **Packaging**
@@ -450,7 +452,7 @@ Authentication, authorization, CORS, and throttling are not configured; add them
 
 **Duplicate routes.** Two methods that declare the same HTTP method and path cause a `RouteException` during initialization, so the function fails fast instead of silently overwriting a route.
 
-**Controller lifecycle.** Dagger creates controllers once per execution environment. Each environment processes one request at a time, so controllers don't need to be thread-safe unless your code starts its own threads.
+**Controller lifecycle.** Dagger creates controllers once per execution environment. With the default Lambda compute type, each environment processes one request at a time, so controllers don't need to be thread-safe unless your code starts its own threads. [Lambda Managed Instances](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html) can run several invocations at once in one environment, so controllers and services must be thread-safe there.
 
 **Where reflection is still used.** Dependency injection uses generated code. Route registration scans the public methods of each controller once at initialization, and dispatch uses `Method.invoke`. The scan is linear in the number of public methods, so keep helper methods private. When an API grows large, class loading becomes the bigger cost, along with the shared memory setting, timeout, IAM role, and concurrency of one function. Split the API across functions for those reasons rather than for lookup speed, which stays a single map lookup.
 
@@ -515,7 +517,7 @@ To tear down all resources when you're done:
 sam delete --stack-name <your-stack-name>
 ```
 
-This removes the CloudFormation stack and its resources. The S3 buckets have versioning and Object Lock enabled, and CloudFormation can't delete a bucket that still contains object versions. If you uploaded images or access logs were delivered, delete all object versions from both buckets first, then run `sam delete`. Check the AWS Management Console afterwards to confirm that no resources remain.
+This removes the CloudFormation stack and its resources. The S3 buckets have versioning and Object Lock enabled, and CloudFormation can't delete a bucket that still contains object versions. If you uploaded images or access logs were delivered, delete all object versions from both buckets first, then run `sam delete`. CloudFormation generates the bucket names, so find them on the stack's **Resources** tab. Check the AWS Management Console afterwards to confirm that no resources remain.
 
 ## Requirements
 

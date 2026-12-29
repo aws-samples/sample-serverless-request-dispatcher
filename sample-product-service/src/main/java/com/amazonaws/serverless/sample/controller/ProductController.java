@@ -7,6 +7,7 @@ import com.amazonaws.serverless.sample.model.Product;
 import com.amazonaws.serverless.sample.service.ProductService;
 import com.amazonaws.serverless.requestdispatcher.annotation.*;
 import com.google.gson.Gson;
+import com.google.gson.JsonParseException;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 import javax.inject.Inject;
@@ -43,7 +44,7 @@ public class ProductController {
 
     @PostMapping("/products")
     public String createProduct(String body) {
-        Product product = gson.fromJson(body, Product.class);
+        Product product = parseProduct(body);
         validateProduct(product);
         Product created = productService.create(product);
         return gson.toJson(created);
@@ -51,14 +52,23 @@ public class ProductController {
 
     @PutMapping("/products/{id}")
     public String updateProduct(@PathVariable("id") String id, String body) {
-        Product product = gson.fromJson(body, Product.class);
-        product.setId(id);
+        Product product = parseProduct(body);
         validateProduct(product);
+        product.setId(id);
         Product updated = productService.update(product);
         if (updated == null) {
             throw new NotFoundException("Product not found: " + id);
         }
         return gson.toJson(updated);
+    }
+
+    // Malformed JSON is a client error, so report it as a RouteException, which the handler maps to 400
+    private Product parseProduct(String body) {
+        try {
+            return gson.fromJson(body, Product.class);
+        } catch (JsonParseException | NumberFormatException e) {
+            throw new RouteException("Request body is not valid JSON for a product");
+        }
     }
 
     private void validateProduct(Product product) {
